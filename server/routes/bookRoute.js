@@ -7,6 +7,8 @@ import {
   updateBooking,
   updateBookingStatus,
   getBookingByUser,
+  getDoctor,
+  getBusyHours,
 } from "../connect/book.js";
 const router = express.Router();
 
@@ -14,6 +16,16 @@ router.get("/", async (req, res) => {
   try {
     const lichkham = await getBooking();
     res.json(lichkham);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Lỗi server!" });
+  }
+});
+
+router.get("/doctors", async (req, res) => {
+  try {
+    const doctors = await getDoctor();
+    res.json(doctors);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Lỗi server!" });
@@ -31,7 +43,7 @@ router.get("/user/:userId", async (req, res) => {
 });
 router.post("/", async (req, res) => {
   try {
-    const booking = req.body; //res.body là dữ liệu gửi lên từ client (form.value bên TabBook.vue)
+    const booking = req.body;
     const newId = await addBooking(booking);
     res.status(201).json({ message: "Đặt lịch thành công", id: newId });
   } catch (error) {
@@ -41,11 +53,21 @@ router.post("/", async (req, res) => {
 });
 router.get("/:id", async (req, res) => {
   try {
-    const id = req.params.id; //lấy id từ tham số đường dẫn
+    const id = req.params.id;
     const booking = await getBookingId(id);
     res.json(booking);
   } catch (error) {
     console.error(error);
+    res.status(500).json({ message: "Lỗi server!" });
+  }
+});
+
+router.get("/busy", async (req, res) => {
+  const { bacsi_id, ngaytao } = req.query;
+  try {
+    const busy = await getBusyHours(bacsi_id, ngaytao);
+    res.json(busy);
+  } catch (err) {
     res.status(500).json({ message: "Lỗi server!" });
   }
 });

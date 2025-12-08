@@ -13,6 +13,14 @@ export const getBookings = async () => {
     console.error("Lỗi lấy dữ liệu lịch khám: ", error);
   }
 };
+export const getDoctors = async () => {
+  try {
+    const res = await api.get("/lichkham/doctors");
+    return res.data;
+  } catch (error) {
+    console.error("Lỗi lấy dữ liệu ds bác sĩ: ", error);
+  }
+};
 
 export const getBookingId = async (id) => {
   try {
@@ -39,6 +47,13 @@ export const addBooking = async (booking) => {
   } catch (error) {
     console.error("Lỗi thêm lịch khám: ", error);
   }
+};
+
+export const getBusyHours = async (bacsi_id, ngaytao) => {
+  const res = await api.get("/lichkham/busy", {
+    params: { bacsi_id, ngaytao },
+  });
+  return res.data;
 };
 export const updateBooking = async (id, booking) => {
   try {

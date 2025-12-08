@@ -11,6 +11,7 @@
           <th class="p-3 border">Ngày khám</th>
           <th class="p-3 border">SĐT</th>
           <th class="p-3 border">Địa chỉ</th>
+          <th class="p-3 border">Giờ khám</th>
           <th class="p-3 border">Nhu cầu</th>
           <th class="p-3 border">Trạng thái</th>
         </tr>
@@ -22,6 +23,7 @@
           <td class="p-3 border">{{ item.ngaytao }}</td>
           <td class="p-3 border">{{ item.sdt }}</td>
           <td class="p-3 border">{{ item.diachi }}</td>
+          <td class="p-3 border">{{ item.giokham }}</td>
           <td class="p-3 border">{{ item.nhucau }}</td>
 
           <td

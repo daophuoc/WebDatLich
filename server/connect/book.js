@@ -14,21 +14,44 @@ export async function getBooking() {
   const [rows] = await pool.query(`SELECT * FROM lichkham `);
   return rows;
 }
+export async function checkBookingConflict(bacsi_id, ngaytao, giokham) {
+  const [rows] = await pool.query(
+    `SELECT * FROM lichkham WHERE bacsi_id = ? AND ngaytao = ? AND giokham = ?`,
+    [bacsi_id, ngaytao, giokham]
+  );
+  return rows.length > 0;
+}
+
+export async function getBusyHours(bacsi_id, ngaytao) {
+  const [rows] = await pool.query(
+    `SELECT giokham FROM lichkham WHERE bacsi_id = ? AND ngaytao = ?`,
+    [bacsi_id, ngaytao]
+  );
+  return rows.map((r) => r.giokham);
+}
 
 //thêm lịch khám
 export async function addBooking(booking) {
-  const { hoten, ngaytao, sdt, diachi, nhucau } = booking;
+  const { user_id, bacsi_id, hoten, ngaytao, sdt, diachi, nhucau, giokham } =
+    booking;
+  const conflict = await checkBookingConflict(bacsi_id, ngaytao, giokham);
+  if (conflict) {
+    throw new Error("Bác sĩ đã có lịch khám ở giờ này!");
+  }
   const [result] = await pool.query(
-    `INSERT INTO lichkham( hoten, ngaytao, sdt, diachi, nhucau ) VALUES ( ?, ?, ?, ?, ?)`,
-    [hoten, ngaytao, sdt, diachi, nhucau]
+    `INSERT INTO lichkham( user_id ,bacsi_id ,hoten, ngaytao, sdt, diachi, nhucau, giokham ) VALUES ( ?,?, ?, ?, ?, ?, ?, ?)`,
+    [user_id, bacsi_id, hoten, ngaytao, sdt, diachi, nhucau, giokham]
   );
   return {
     id: result.insertId,
+    user_id,
+    bacsi_id,
     hoten,
     ngaytao,
     sdt,
     diachi,
     nhucau,
+    giokham,
   };
 }
 
@@ -49,10 +72,10 @@ export async function getBookingId(id) {
 
 //update
 export async function updateBooking(id, booking) {
-  const { hoten, ngaytao, sdt, diachi, nhucau } = booking;
+  const { bacsi_id, hoten, ngaytao, sdt, diachi, nhucau } = booking;
   const [result] = await pool.query(
-    `UPDATE lichkham SET hoten = ?, ngaytao = ?, sdt = ?, diachi = ?, nhucau = ? WHERE id = ?`,
-    [hoten, ngaytao, sdt, diachi, nhucau, id]
+    `UPDATE lichkham SET bacsi_id = ?,hoten = ?, ngaytao = ?, sdt = ?, diachi = ?, nhucau = ? WHERE id = ?`,
+    [, bacsi_id, hoten, ngaytao, sdt, diachi, nhucau, id]
   );
   return result.affectedRows;
 }
@@ -72,5 +95,11 @@ export async function getBookingByUser(user_id) {
     [user_id]
   );
 
+  return rows;
+}
+
+//ds bác sĩ
+export async function getDoctor() {
+  const [rows] = await pool.query(`SELECT * FROM bacsi`);
   return rows;
 }

@@ -60,6 +60,39 @@
             class="w-full border border-gray-300 rounded-md px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
           />
         </div>
+        <div>
+          <label class="block text-gray-600 font-medium mb-1"
+            >Chọn bác sĩ</label
+          >
+          <select
+            v-model="form.bacsi_id"
+            class="w-full border border-gray-300 rounded-md px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none cursor-pointer"
+          >
+            <option value="" disabled>Chọn bác sĩ</option>
+            <option v-for="bacsi in doctors" :key="bacsi.id" :value="bacsi.id">
+              {{ bacsi.hoten }}
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-gray-600 font-medium mb-1"
+            >Chọn giờ khám</label
+          >
+          <select
+            v-model="form.giokham"
+            class="w-full border border-gray-300 rounded-md px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none cursor-pointer"
+          >
+            <option value="" disabled>Chọn giờ khám</option>
+            <option
+              v-for="(time, index) in availableTimes"
+              :key="index"
+              :value="time"
+            >
+              {{ time }}
+            </option>
+          </select>
+        </div>
 
         <button
           type="submit"
@@ -70,7 +103,7 @@
 
         <router-link
           :to="`/lichkham/canhan/${user.id}`"
-          class="w-full bg-blue-600 hover:bg-blue-800 text-white font-semibold py-2 rounded-md transition"
+          class="block text-center mt-3 bg-gray-700 hover:bg-gray-900 text-white font-medium py-3 rounded-lg transition"
         >
           Lịch sử khám
         </router-link>
@@ -79,20 +112,44 @@
   </div>
 </template>
 <script setup>
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 
-import { getBookings, addBooking, updateBooking } from "../../api/bookApi";
+import {
+  getBookings,
+  addBooking,
+  updateBooking,
+  getDoctors,
+  getBusyHours,
+} from "../../api/bookApi";
 
 const booking = ref([]);
 const loading = ref(true);
 const editMode = ref(null);
+const doctors = ref([]);
+const timeSlots = ref([]);
+const availableTimes = ref([]);
+
 const form = ref({
   hoten: "",
   sdt: "",
   diachi: "",
   ngaytao: "",
   nhucau: "",
+  bacsi_id: "",
+  user_id: "",
+  giokham: "",
 });
+
+watch(() => form.value.bacsi_id, loadAvailableTimes);
+watch(() => form.value.ngaytao, loadAvailableTimes);
+async function loadAvailableTimes() {
+  if (!form.value.bacsi_id || !form.value.ngaytao) {
+    availableTimes.value = timeSlots.value;
+    return;
+  }
+  const busy = await getBusyHours(form.value.bacsi_id, form.value.ngaytao);
+  availableTimes.value = timeSlots.value.filter((t) => !busy.includes(t));
+}
 const user = JSON.parse(localStorage.getItem("user") || "{}");
 
 const fetchBookings = async () => {
@@ -106,14 +163,31 @@ const fetchBookings = async () => {
   }
 };
 
+const fetchDoctors = async () => {
+  try {
+    doctors.value = await getDoctors();
+    console.log("Dữ liệu bác sĩ: ", doctors.value);
+  } catch (error) {
+    console.error("Lỗi lấy dữ liệu bác sĩ: ", error);
+  } finally {
+    loading.value = false;
+  }
+};
+
 const submitBooking = async () => {
   try {
+    form.value.user_id = user.id;
+    const busy = await getBusyHours(form.value.bacsi_id, form.value.ngaytao);
+    if (busy.includes(form.value.giokham)) {
+      alert("Bác sĩ đã có lịch khám ở giờ này! Vui lòng chọn giờ khác.");
+      return;
+    }
     if (editMode.value) {
       await updateBooking(editMode.value, form.value);
       alert("Cập nhật lịch khám thành công!");
     } else {
       await addBooking(form.value);
-      alert("Thêm lịch khám thành công!");
+      alert("Cảm ơn bạn đã đặt lịch khám tại bệnh viện. Hãy đến đúng giờ nh");
     }
     await fetchBookings();
 
@@ -123,6 +197,8 @@ const submitBooking = async () => {
       diachi: "",
       ngaytao: "",
       nhucau: "",
+      bacsi_id: "",
+      giokham: "",
     };
     editMode.value = null;
   } catch (error) {
@@ -130,7 +206,26 @@ const submitBooking = async () => {
   }
 };
 
+const createTimeSlots = () => {
+  const times = [];
+  let hour = 8;
+  let minute = 0;
+  while (hour < 17 || (hour === 17 && minute === 0)) {
+    const hh = String(hour).padStart(2, "0");
+    const mm = String(minute).padStart(2, "0");
+    times.push(`${hh}:${mm}`);
+
+    minute += 30;
+    if (minute === 60) {
+      minute = 0;
+      hour++;
+    }
+  }
+  timeSlots.value = times;
+};
 onMounted(() => {
   fetchBookings();
+  fetchDoctors();
+  createTimeSlots();
 });
 </script>

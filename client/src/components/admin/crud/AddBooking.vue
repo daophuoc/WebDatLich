@@ -61,6 +61,36 @@
             class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
           />
         </div>
+        <div>
+          <label class="block text-gray-600 font-medium mb-1">
+            Chọn bác sĩ
+          </label>
+          <select v-model="form.bacsi_id">
+            <option value="" disabled>Chọn bác sĩ</option>
+            <option v-for="bacsi in doctors" :key="bacsi.id" :value="bacsi.id">
+              {{ bacsi.hoten }}
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-gray-600 font-medium mb-1"
+            >Chọn giờ khám</label
+          >
+          <select
+            v-model="form.giokham"
+            class="w-full border border-gray-300 rounded-md px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          >
+            <option value="" disabled>Chọn giờ khám</option>
+            <option
+              v-for="(time, index) in availableTimes"
+              :key="index"
+              :value="time"
+            >
+              {{ time }}
+            </option>
+          </select>
+        </div>
 
         <!-- Button -->
         <button
@@ -75,11 +105,14 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
-import { addBooking } from "../../../api/bookApi";
+import { onMounted, ref, watch } from "vue";
+import { addBooking, getBusyHours, getDoctors } from "../../../api/bookApi";
 import router from "../../../router";
 
+const timeSlots = ref([]);
+const availableTimes = ref([]);
 const loading = ref(true);
+const doctors = ref([]);
 
 const form = ref({
   hoten: "",
@@ -87,7 +120,20 @@ const form = ref({
   diachi: "",
   ngaytao: "",
   nhucau: "",
+  bacsi_id: "",
+  giokham: "",
 });
+
+watch(() => form.value.bacsi_id, loadAvailableTimes);
+watch(() => form.value.ngaytao, loadAvailableTimes);
+async function loadAvailableTimes() {
+  if (!form.value.bacsi_id || !form.value.ngaytao) {
+    availableTimes.value = timeSlots.value;
+    return;
+  }
+  const busy = await getBusyHours(form.value.bacsi_id, form.value.ngaytao);
+  availableTimes.value = timeSlots.value.filter((t) => !busy.includes(t));
+}
 
 const submitBooking = async () => {
   try {
@@ -107,4 +153,34 @@ const submitBooking = async () => {
     loading.value = false;
   }
 };
+const fetchBookings = async () => {
+  try {
+    doctors.value = await getDoctors();
+    console.log("Dữ liệu bác sĩ: ", doctors.value);
+  } catch (error) {
+    console.error("Lỗi lấy dữ liệu bác sĩ: ", error);
+  }
+};
+const createTimeSlots = () => {
+  const time = [];
+  let hour = 8;
+  let minute = 0;
+  while (hour < 17 || (hour === 17 && minute === 0)) {
+    const hh = String(hour).padStart(2, "0");
+    const mm = String(minute).padStart(2, "0");
+    time.push(`${hh}:${mm}`);
+
+    minute += 30;
+    if (minute === 60) {
+      minute = 0;
+      hour += 1;
+    }
+  }
+  timeSlots.value = time;
+};
+
+onMounted(() => {
+  createTimeSlots();
+  fetchBookings();
+});
 </script>

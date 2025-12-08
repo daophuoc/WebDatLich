@@ -9,11 +9,13 @@
         <thead>
           <tr class="bg-green-600 text-white text-sm">
             <th class="px-6 py-4 text-left font-semibold">STT</th>
+            <th class="px-6 py-4 text-left font-semibold">Bác sĩ phụ trách</th>
             <th class="px-6 py-4 text-left font-semibold">Họ Tên</th>
             <th class="px-6 py-4 text-left font-semibold">Ngày khám</th>
             <th class="px-6 py-4 text-left font-semibold">Số điện thoại</th>
             <th class="px-6 py-4 text-left font-semibold">Địa chỉ</th>
             <th class="px-6 py-4 text-left font-semibold">Nhu cầu khám</th>
+            <th class="px-6 py-4 text-left font-semibold">Giờ khám</th>
             <th class="px-6 py-4 text-left font-semibold">Trạng thái</th>
             <th class="px-6 py-4 text-center font-semibold">Thao tác</th>
           </tr>
@@ -26,6 +28,7 @@
             class="border-b hover:bg-gray-100 transition-colors"
           >
             <td class="px-6 py-4">{{ index + 1 }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ book.bacsi_id }}</td>
 
             <td class="px-6 py-4 font-medium text-gray-800">
               {{ book.hoten }}
@@ -40,6 +43,7 @@
             <td class="px-6 py-4 text-gray-700">{{ book.diachi }}</td>
 
             <td class="px-6 py-4 text-gray-700">{{ book.nhucau }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ book.giokham }}</td>
 
             <td class="px-6 py-4">
               <span

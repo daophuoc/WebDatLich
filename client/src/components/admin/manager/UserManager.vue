@@ -65,7 +65,7 @@
               >
                 <router-link
                   :to="`/admin/nguoidung/them`"
-                  v-if="role === 'admin'"
+                  v-if="role === 'staff' || role === 'admin'"
                   class="p-2 bg-blue-500 text-white rounded-full hover:bg-blue-600 shadow transition"
                   title="Thêm người dùng"
                 >
