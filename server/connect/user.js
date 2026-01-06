@@ -13,7 +13,7 @@ const pool = mysql
 
 export async function getAllUser() {
   const [rows] = await pool.query(
-    "SELECT id, ho_ten, diachi, email,role FROM nguoidung"
+    "SELECT id, ho_ten, diachi, email, sdt,role FROM nguoidung"
   );
   return rows;
 }

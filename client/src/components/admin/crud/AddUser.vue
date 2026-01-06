@@ -3,7 +3,6 @@
     @submit.prevent="handleAddUser"
     class="max-w-lg mx-auto bg-white p-6 rounded-xl shadow-md space-y-5"
   >
-    <!-- Họ tên -->
     <div>
       <label for="username" class="block font-semibold mb-1">Họ tên</label>
       <input
@@ -17,7 +16,6 @@
       </p>
     </div>
 
-    <!-- Địa chỉ -->
     <div>
       <label for="address" class="block font-semibold mb-1">Địa chỉ</label>
       <input
@@ -31,7 +29,6 @@
       </p>
     </div>
 
-    <!-- Số điện thoại -->
     <div>
       <label for="phone" class="block font-semibold mb-1">SĐT</label>
       <input
@@ -45,7 +42,6 @@
       </p>
     </div>
 
-    <!-- Email -->
     <div>
       <label for="email" class="block font-semibold mb-1">Email</label>
       <input
@@ -59,7 +55,6 @@
       </p>
     </div>
 
-    <!-- Mật khẩu -->
     <div>
       <label for="password" class="block font-semibold mb-1">Mật khẩu</label>
       <input

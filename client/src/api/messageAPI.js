@@ -5,7 +5,6 @@ const api = axios.create({
   timeout: 5000,
 });
 
-// Gửi tin nhắn
 export async function sendMessageAPI(sender_id, receiver_id, message) {
   try {
     const res = await api.post("/messages/send", {
@@ -36,7 +35,7 @@ export async function getAllMessages() {
     const res = await api.get("/messages");
     return res.data;
   } catch (error) {
-    console.erro("Lỗi lấy dữ liệu người dùng", error);
+    console.error("Lỗi lấy dữ liệu người dùng", error);
   }
 }
 export async function deleteMessages(id) {

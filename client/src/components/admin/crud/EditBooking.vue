@@ -8,7 +8,6 @@
         Chỉnh sửa lịch khám
       </h1>
 
-      <!-- Họ tên -->
       <div class="mb-4">
         <label class="block font-semibold mb-1">Họ tên</label>
         <input
@@ -18,7 +17,6 @@
         />
       </div>
 
-      <!-- Ngày khám -->
       <div class="mb-4">
         <label class="block font-semibold mb-1">Ngày khám</label>
         <input
@@ -28,7 +26,6 @@
         />
       </div>
 
-      <!-- Số điện thoại -->
       <div class="mb-4">
         <label class="block font-semibold mb-1">SĐT</label>
         <input
@@ -38,7 +35,6 @@
         />
       </div>
 
-      <!-- Địa chỉ -->
       <div class="mb-4">
         <label class="block font-semibold mb-1">Địa chỉ</label>
         <input
@@ -48,7 +44,6 @@
         />
       </div>
 
-      <!-- Nhu cầu khám -->
       <div class="mb-6">
         <label class="block font-semibold mb-1">Nhu cầu khám</label>
         <input

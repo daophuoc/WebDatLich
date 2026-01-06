@@ -1,7 +1,6 @@
 <template>
   <TaskHeader />
   <router-view />
-
   <TaskFooter />
 </template>
 <script setup>

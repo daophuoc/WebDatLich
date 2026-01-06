@@ -6,7 +6,6 @@
     >
       <h1 class="text-4xl font-extrabold text-blue-600 text-center">Đăng Ký</h1>
 
-      <!-- Họ tên -->
       <div>
         <input
           v-model="form.ho_ten"
@@ -17,7 +16,6 @@
         />
       </div>
 
-      <!-- Địa chỉ -->
       <div>
         <input
           v-model="form.diachi"
@@ -28,7 +26,6 @@
         />
       </div>
 
-      <!-- Email -->
       <div>
         <input
           v-model="form.email"
@@ -39,7 +36,6 @@
         />
       </div>
 
-      <!-- Số điện thoại -->
       <div>
         <input
           v-model="form.sdt"
@@ -50,7 +46,6 @@
         />
       </div>
 
-      <!-- Mật khẩu -->
       <div class="relative">
         <input
           v-model="form.mat_khau"
@@ -61,7 +56,6 @@
         />
       </div>
 
-      <!-- Checkbox hiển mật khẩu -->
       <div class="flex items-center gap-2">
         <input
           id="showPass"
@@ -72,19 +66,6 @@
         <label for="showPass" class="text-gray-700">Hiện mật khẩu</label>
       </div>
 
-      <!-- Role -->
-      <div>
-        <select
-          name="role"
-          v-model="form.role"
-          class="w-full border border-gray-300 rounded-xl p-3 bg-white focus:ring-2 focus:ring-blue-400 focus:outline-none"
-        >
-          <option value="staff">Nhân viên</option>
-          <option value="patient">Khách hàng</option>
-        </select>
-      </div>
-
-      <!-- Button -->
       <button
         type="submit"
         class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl text-xl transition"

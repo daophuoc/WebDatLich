@@ -179,9 +179,10 @@ const submitBooking = async () => {
     form.value.user_id = user.id;
     const busy = await getBusyHours(form.value.bacsi_id, form.value.ngaytao);
     if (busy.includes(form.value.giokham)) {
-      alert("Bác sĩ đã có lịch khám ở giờ này! Vui lòng chọn giờ khác.");
+      window.alert("Khung giờ đã được đặt. Vui lòng chọn khung giờ khác.");
       return;
     }
+
     if (editMode.value) {
       await updateBooking(editMode.value, form.value);
       alert("Cập nhật lịch khám thành công!");

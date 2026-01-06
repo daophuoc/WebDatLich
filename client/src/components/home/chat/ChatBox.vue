@@ -5,7 +5,6 @@
     <div
       class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl p-6 border border-gray-100 flex flex-col md:flex-row gap-6"
     >
-      <!-- Danh sách khách hàng -->
       <div
         v-if="role === 'staff' || role === 'admin'"
         class="w-full md:w-1/3 bg-gray-50 rounded-2xl p-4 shadow-inner"
@@ -29,7 +28,6 @@
         </div>
       </div>
 
-      <!-- Khung chat -->
       <div class="flex-1 flex flex-col bg-gray-50 p-5 rounded-2xl shadow-inner">
         <h2 class="font-extrabold text-xl mb-4 text-blue-600 text-center">
           Nhân viên hỗ trợ
@@ -70,7 +68,6 @@
       </div>
     </div>
 
-    <!-- Đánh giá -->
     <div
       class="max-w-5xl mx-auto mt-10 bg-white p-6 rounded-3xl shadow-xl border border-gray-100"
     >
@@ -93,7 +90,6 @@
         </button>
       </div>
 
-      <!-- Danh sách đánh giá -->
       <div
         class="mt-6 bg-gray-50 p-4 rounded-2xl shadow-inner max-h-64 overflow-auto"
       >
@@ -133,13 +129,11 @@ const form = ref({
   danhgia: "",
 });
 
-// Chọn khách hàng
 const selectCustomer = async (id) => {
   selectedCustomerId.value = id;
   await loadMessages();
 };
 
-// Gửi tin nhắn
 const sendMessage = async () => {
   if (!text.value.trim() || !selectedCustomerId.value) return;
 
@@ -171,7 +165,7 @@ const loadMessages = async () => {
 const loadCustomer = async () => {
   let allUser = await getAllUser();
   if (role === "staff") {
-    customers.value = allUser.filter((u) => u.id % 2 === 0);
+    customers.value = allUser.filter((u) => u.role === "patient");
   }
 
   if (role === "patient") {

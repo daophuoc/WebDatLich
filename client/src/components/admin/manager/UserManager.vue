@@ -134,7 +134,8 @@ const role = localStorage.getItem("role");
 const fetchUsers = async () => {
   try {
     loading.value = true;
-    users.value = await getAllUser();
+    const allUser = await getAllUser();
+    users.value = allUser.filter((u) => u.role == "patient");
     console.log("Danh sách người dùng:", users.value);
   } catch (error) {
     console.error("Lỗi lấy dữ liệu người dùng:", error);

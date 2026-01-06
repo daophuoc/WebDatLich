@@ -5,7 +5,6 @@
     </div>
 
     <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- Cột trái: Chi tiết bài viết (2/3) -->
       <div class="lg:col-span-2 bg-white shadow-md rounded-lg p-6">
         <div v-for="value in recruimentDepart" :key="value.id">
           <h1 class="font-bold text-3xl mb-3">{{ value.title1 }}</h1>
@@ -23,7 +22,6 @@
           />
         </div>
 
-        <!-- Bảng thông tin tuyển dụng -->
         <div class="overflow-x-auto mt-6">
           <table class="min-w-full border border-gray-200 text-left">
             <thead class="bg-gray-100">
@@ -95,7 +93,6 @@
         </div>
       </div>
 
-      <!-- Cột phải: Danh sách bài viết mới (1/3) -->
       <div class="lg:col-span-1 space-y-4">
         <h2 class="text-xl font-bold mb-3">Bài viết mới</h2>
 

@@ -1,9 +1,7 @@
 <template>
   <div class="max-w-6xl mx-auto p-6">
     <div v-if="doctors" class="bg-white shadow-lg rounded-xl overflow-hidden">
-      <!-- Header -->
       <div class="flex flex-col md:flex-row">
-        <!-- Avatar -->
         <div class="md:w-1/3 bg-gray-50 flex justify-center p-6">
           <img
             v-if="doctors.avatar"
@@ -13,7 +11,6 @@
           />
         </div>
 
-        <!-- Thông tin -->
         <div class="md:w-2/3 p-6 flex flex-col justify-between">
           <div>
             <h1 class="text-3xl font-bold text-gray-800 mb-2">

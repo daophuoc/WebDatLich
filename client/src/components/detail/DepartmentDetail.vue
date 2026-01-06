@@ -1,17 +1,13 @@
 <template>
   <div class="max-w-7xl mx-auto px-6 py-10">
-    <!-- Loading -->
     <div v-if="loading" class="flex justify-center items-center h-64">
       <div
         class="animate-spin rounded-full h-10 w-10 border-4 border-blue-400 border-t-transparent"
       ></div>
     </div>
 
-    <!-- Nội dung -->
     <div v-else-if="chuyenkhoa" class="grid grid-cols-1 lg:grid-cols-3 gap-10">
-      <!-- Cột trái: Nội dung chuyên khoa -->
       <div class="lg:col-span-2 space-y-10">
-        <!-- Tiêu đề -->
         <div class="text-left max-w-3xl mx-auto">
           <h1
             class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-blue-600 to-indigo-500 text-transparent bg-clip-text"
@@ -22,7 +18,6 @@
             Khám phá chi tiết chuyên khoa
           </p>
 
-          <!-- Select -->
           <div class="mt-3">
             <select
               v-model="selectedSection"
@@ -36,7 +31,7 @@
           </div>
         </div>
         <hr class="my-10 border-t-2 border-gray-200" />
-        <!-- Nội dung 1 -->
+
         <div id="section1" class="bg-white rounded-2xl p-6 md:p-5">
           <h2 class="text-2xl md:text-3xl font-bold mb-4 text-blue-600">
             {{ chuyenkhoa.title1 }}
@@ -68,7 +63,6 @@
           </p>
         </div>
 
-        <!-- Nút quay lại -->
         <div class="text-center">
           <router-link
             :to="`/`"
@@ -79,13 +73,11 @@
         </div>
       </div>
 
-      <!-- Cột phải: ServiceDepartment -->
       <div>
         <ServiceDepartment />
       </div>
     </div>
 
-    <!-- Không có dữ liệu -->
     <div v-else class="text-center text-gray-500">
       Không tìm thấy dữ liệu...
     </div>

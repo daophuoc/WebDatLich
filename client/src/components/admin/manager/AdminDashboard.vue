@@ -73,11 +73,6 @@
     <main class="flex-1 p-8 overflow-auto bg-white shadow-inner">
       <header class="flex justify-between items-center mb-8">
         <h2 class="text-2xl font-bold text-green-700">Trang quản trị</h2>
-        <button
-          class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition"
-        >
-          Đăng xuất
-        </button>
       </header>
 
       <div class="bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200">

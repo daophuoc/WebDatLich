@@ -8,7 +8,6 @@
         Cập nhật người dùng
       </h2>
 
-      <!-- Họ tên -->
       <div class="mb-4">
         <label class="block font-semibold mb-1">Họ tên</label>
         <input
@@ -18,7 +17,6 @@
         />
       </div>
 
-      <!-- Địa chỉ -->
       <div class="mb-4">
         <label class="block font-semibold mb-1">Địa chỉ</label>
         <input
@@ -28,7 +26,6 @@
         />
       </div>
 
-      <!-- Số điện thoại -->
       <div class="mb-4">
         <label class="block font-semibold mb-1">SĐT</label>
         <input
@@ -38,7 +35,6 @@
         />
       </div>
 
-      <!-- Email -->
       <div class="mb-4">
         <label class="block font-semibold mb-1">Email</label>
         <input
@@ -48,7 +44,6 @@
         />
       </div>
 
-      <!-- Role -->
       <div class="mb-4">
         <label class="block font-semibold mb-1">Quyền</label>
         <input
@@ -58,7 +53,6 @@
         />
       </div>
 
-      <!-- Nút lưu -->
       <button
         type="submit"
         class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold text-lg hover:bg-blue-500 transition-all"
